@@ -1,0 +1,179 @@
+.theme15{--ink:#321355;--hot:#6926b1;--bg:#fffcf6;--base:#efe6ff;--gold:#ffdc3b;--head:'Baloo 2 Variable'}
+.site .v15{background:#6926b1 url(/flight.png) center/contain no-repeat}
+.theme15 .wrap{width:min(88%,1280px)}
+.theme15 header{background:#fffcf6}
+.theme15 .bar{height:88px}
+.theme15 nav [aria-current]:after{background:#ffb72b}
+.theme15 .btn{background:#6525ab;color:white;padding:15px 25px;box-shadow:0 4px 0 #421577}
+.theme15 .bar .btn{padding:12px 22px}
+.wSky{background:radial-gradient(ellipse at 68% 45%,#9543d8 0%,transparent 57%),linear-gradient(125deg,#4b158f,#7123b5 58%,#501194);color:white;position:relative;isolation:isolate}
+.wHero{display:grid;grid-template-columns:48% 52%;align-items:center;padding:clamp(50px,5vw,92px) 0 clamp(110px,9vw,148px);position:relative}
+.wMessage{position:relative;z-index:2}
+.wOpen,.wLink,.wTabs button,.wKicker,.wings .visit,.wSteps h3,.wFinal .wrap,.wFinal a,.wControls,.wControls button{display:inline-flex;align-items:center;gap:10px}
+.wOpen{background:#48148570;border:1px solid #fff6;padding:8px 16px;border-radius:50px;font-size:16px;font-weight:800}
+.wOpen svg{color:var(--gold);fill:var(--gold);animation:spin 22s linear infinite}
+.wings h1{font:800 clamp(63px,7.1vw,109px)/.93 var(--head);letter-spacing:-.045em;margin:32px 0 36px}
+.wings mark{display:inline-block;position:relative;color:var(--gold);background:none}
+.wings mark svg{position:absolute;bottom:-12%;left:4%;width:92%;transform:rotate(-2deg);color:#ffad33}
+.wings p{color:#59466d;font-size:clamp(17px,1.4vw,21px);font-weight:650;line-height:1.5;max-width:52ch}
+.wSky p{color:white;max-width:440px;margin:0 0 16px;min-height:3em}
+.wSky strong{font-size:18px;color:#fff3de}
+.wSky .actions{margin-top:28px}
+.theme15 :is(.wSky,.wFinal) .btn{background:var(--gold);color:var(--ink);box-shadow:0 5px #f4a327}
+.wSky .visit{padding:14px 22px;border:2px solid #ffffffaa;border-radius:42px}
+.wSky .visit:hover{background:white;color:var(--ink)}
+.wSky .phone{color:var(--ink)}
+.wText,.wDemo{animation:enter .55s}
+.wVisual{position:relative;aspect-ratio:1.24;isolation:isolate;animation:wFly .85s cubic-bezier(.22,.82,.28,1)}
+.wSun{position:absolute;inset:1% 4% 0 7%;border-radius:53% 47% 60% 40% / 55% 56% 44% 45%;rotate:14deg;background:linear-gradient(145deg,#ffeb4d,#ffad24);z-index:-2}
+.wVisual img{width:106%;position:absolute;left:-2%;bottom:-3%;filter:drop-shadow(0 18px 11px #3f0e562f);animation:wFloat 5s ease-in-out infinite}
+.wVisual :is(.wStar,.wCloud,.wHeart,.wTrail){position:absolute;pointer-events:none;z-index:-1}
+.wVisual .wTrail{width:110%;top:-7%;left:-4%;overflow:visible;animation:wDash 10s linear infinite}
+.wVisual .wStar{width:7%;height:auto;top:0;left:3%;rotate:-16deg;color:var(--gold);animation:twinkle 2s alternate infinite}
+.wVisual .wHeart{width:7%;height:auto;right:6%;top:0;rotate:20deg;color:#ff9bd3;stroke-width:3}
+.wVisual .wCloud{width:23%;height:auto;right:-8%;bottom:6%;color:white;stroke-width:1;animation:breeze 6s ease-in-out infinite}
+.wVisual .wPicture{position:absolute;inset:9% 0 7%;border-radius:58% 42% 41% 59% / 50% 61% 39% 50%;aspect-ratio:auto;border:7px solid white}
+.wSky.resting *{animation-play-state:paused}
+.wSky.resting .wVisual,.wSky.resting .wText{animation-play-state:running}
+@keyframes wFly{from{opacity:0;transform:translate(18%,10%) rotate(9deg)}}
+@keyframes wFloat{50%{translate:0 -2.6%;rotate:1.8deg}}
+@keyframes wDash{to{stroke-dashoffset:-160}}
+.wSlope{position:absolute;overflow:visible;bottom:0;left:0;width:100%;height:clamp(50px,6vw,100px);fill:var(--bg);pointer-events:none}
+.wControls{position:absolute;bottom:10%;left:45%;z-index:3;gap:3px}
+.wControls button{justify-content:center;width:34px;height:34px;border-radius:50%;padding:0}
+.wControls button:hover{background:#ffffff35}
+.wControls svg{width:18px}
+.wControls .wDot{width:22px}
+.wDot:before{content:'';background:#fff8;width:9px;height:9px;border-radius:10px}
+.wDot[aria-pressed=true]:before{background:var(--gold);width:21px}
+.wPair{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.wPicture{aspect-ratio:1.5;background:url(/moments.png) no-repeat;background-size:204% 306%;border-radius:38px}
+.wings h2{font-size:clamp(40px,4.3vw,70px);letter-spacing:-.035em;margin:0 0 16px;line-height:1}
+.wings h3{font-size:clamp(26px,2.3vw,38px);margin:15px 0 8px;line-height:1.1}
+.wAbout,.wQuestions,.wSteps,.wLab,.wBand{padding-block:clamp(56px,6vw,100px)}
+.wFrame{position:relative}
+.wFrame .wPicture{rotate:-4deg;border-radius:48% 52% 43% 57%;box-shadow:-12px 14px #ffcf39}
+.wFrame svg{position:absolute;right:3%;bottom:2%;width:17%;height:auto;stroke:white;rotate:14deg;animation:wFloat 3s infinite}
+.wKicker{color:var(--hot);font-weight:900;margin-bottom:18px}
+.wKicker svg{color:#ffa619}
+.wLink{color:var(--hot);font-weight:900;border-bottom:3px solid #ffbc2c;padding:0 0 4px}
+.wLink:hover svg{translate:4px}
+.wValues,.wSteps>div{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.wings h2{text-wrap:balance}
+.wValues{text-align:center;padding-top:12px}
+.wValues>div{padding:0 7%}
+.wValues span{display:inline-grid;place-items:center;width:78px;height:72px;background:#ffebaa;border-radius:54% 46% 53% 47% / 64% 49% 51% 36%;rotate:-8deg}
+.wValues>div:nth-child(2) span{background:#c3f3e6;rotate:10deg;color:#06675a}
+.wValues>div:nth-child(3) span{background:#ffdfed;color:#a81f58}
+.wValues svg{width:38px;height:38px;stroke-width:2.2}
+.wValues p,.wSteps p{margin:0 auto;font-size:17px;max-width:27ch}
+.wBridge{position:relative;height:clamp(90px,10vw,150px)}
+.flightPath{position:absolute;inset:0;width:100%;height:100%;color:#bb98dd;pointer-events:none}
+.wGlider{position:absolute;width:clamp(56px,6vw,90px);filter:drop-shadow(1px 5px 0 #e1b57842);animation:wSoar 5s ease-in-out infinite}
+.wBridge .wGlider{right:14%;top:31%;rotate:12deg}
+@keyframes wSoar{50%{translate:6px -7px;rotate:-3deg}}
+.wBand{padding:12px 0 clamp(40px,5vw,80px)}
+.wBand .wPicture{border-radius:42% 58% 42% 58%;box-shadow:12px 10px #ffce34;rotate:4deg}
+.wLab{position:relative;text-align:center;background:radial-gradient(ellipse 95% 54% at 56% 50%,#ebe0ff 0%,#f3ebff 66%,#fffcf6 100%);padding:clamp(65px,7vw,115px) 0 clamp(86px,9vw,145px)}
+.wLab p{margin-inline:auto}
+.wTabs{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:32px auto clamp(42px,5vw,76px)}
+.wTabs button{background:#fff9;padding:13px 21px;border-radius:30px;font-weight:900;transition:background .25s,translate .25s}
+.wTabs button[aria-pressed=true]{background:var(--hot);color:white}
+.wDemo{text-align:left}
+.wDemo .wPicture{border-radius:52% 48% 58% 42% / 45% 52% 48% 55%;box-shadow:-10px 10px #b497eb;rotate:-3deg}
+.wDemo h3{font-size:clamp(32px,3vw,50px)}
+.wSteps{text-align:center;padding:0 0 clamp(60px,7vw,120px)}
+.wSteps>div{margin-top:44px;position:relative}
+.wSteps a{position:relative;transition:translate .2s}
+.wSteps a:hover{translate:0 -5px}
+.wSteps h3{justify-content:center;font-size:clamp(24px,2.1vw,34px);gap:2px}
+.wSteps a:hover h3{color:var(--hot)}
+.wSteps span{display:grid;place-items:center;width:66px;height:66px;background:var(--hot);border-radius:50%;color:white;font:800 36px var(--head);margin:0 auto;box-shadow:0 0 0 8px var(--bg)}
+.wSteps a:nth-of-type(2) span{background:#ffc632;color:var(--ink)}
+.wSteps .flightPath{height:90px;top:-12px}
+.wQuestions{padding:clamp(40px,5vw,78px) 0 clamp(65px,7vw,120px);position:relative}
+.wQuestions:before{position:absolute;content:'';left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#dcc6f3,transparent)}
+.wAsk{position:relative}
+.wAsk .wGlider{width:56px;top:-58px;left:0;rotate:-12deg}
+.wQuestions .visit{color:var(--hot)}
+.wQuestions details{border-color:#e3d6eb}
+.wQuestions summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.wQuestions summary::-webkit-details-marker{display:none}
+.wQuestions summary:after{content:'+';color:var(--hot);font-size:26px;line-height:1}
+.wQuestions details[open] summary:after{content:'−'}
+.wFinal{position:relative;background:#321057;color:white;padding:clamp(64px,7vw,112px) 0 0}
+.wFinal:before{content:'';position:absolute;left:-8%;width:116%;top:-2px;height:clamp(24px,3.6vw,60px);background:var(--bg);border-radius:0 0 70% 30% / 0 0 100% 100%}
+.wFinal .wrap{display:flex;justify-content:space-between;padding-bottom:42px;border-bottom:1px solid #ffffff38}
+.wFinal h2{font-size:clamp(34px,3.4vw,52px)}
+.wFinal .btn{flex:none}
+.wFinal .phone{color:var(--ink)}
+.end15{background:#321057;padding-top:42px}
+.wInner .wHero{padding-top:42px}
+.wInner h1{font-size:clamp(56px,6vw,92px)}
+.wInner .wVisual{max-width:570px;justify-self:center;width:100%}
+.wings .wAwait{opacity:0;translate:0 28px;transition:opacity .6s,translate .7s}
+.wings .wSeen{opacity:1;translate:none}
+@media(max-width:1100px){
+.theme15 .wrap{width:92%}
+.wSky .actions{gap:12px}
+.wSky .actions>*{font-size:15px;padding:12px 16px}
+.wControls{left:50%;translate:-50%}
+.wHero{padding-bottom:132px}
+}
+@media(max-width:930px){
+.wHero,.wPair{grid-template-columns:100%;gap:34px}
+.wHero{text-align:center;padding:38px 0 126px}
+.wSky p,.wVisual,.wDemo p{margin-inline:auto}
+.wSky .actions{justify-content:center}
+.wVisual{width:min(85%,500px);margin-top:10px}
+.wControls{bottom:6%}
+.wControls button{width:42px;height:42px}
+.wInner .wVisual{width:min(72%,400px)}
+.wInner .wHero{padding-bottom:65px}
+.wPair:not(.wDemo){max-width:640px}
+.wDemo{text-align:center;padding:0;gap:34px}
+.wDemo .wPicture{max-width:460px;margin:auto;width:100%}
+.wValues,.wSteps>div{gap:12px}
+.wValues>div,.wSteps a{padding:0 6px}
+.wValues p,.wSteps p{font-size:16px}
+.wAsk .wGlider{left:auto;right:7%;top:0}
+}
+@media(max-width:650px){
+.theme15 .bar{height:74px}
+.theme15 .bar .btn{padding:10px 13px}
+.wHero{padding-top:26px;gap:24px;padding-bottom:105px}
+.wings h1{font-size:clamp(46px,13.4vw,76px);margin:24px 0 28px}
+.wOpen{font-size:14px;padding:6px 13px}
+.wSky p{font-size:16px;max-width:360px;margin-bottom:12px}
+.wSky strong{font-size:16px}
+.wSky .actions{margin-top:20px;gap:8px}
+.wSky .actions>*{font-size:14px;padding:11px;gap:6px}
+.wSky .actions svg{width:17px}
+.wControls{bottom:7%}
+.wValues,.wSteps>div{grid-template-columns:1fr}
+.wValues,.wSteps>div{gap:28px;text-align:left;max-width:440px}
+.wValues>div,.wSteps a{display:grid;grid-template-columns:60px 1fr;gap:5px 15px;align-items:start;padding:0}
+.wValues span,.wSteps span{grid-row:span 2;width:56px;height:56px;font-size:28px}
+.wValues svg{width:29px;height:29px}
+.wValues h3,.wSteps h3{margin:0;justify-content:start}
+.wValues p,.wSteps p{margin:0;max-width:none}
+.wSteps .flightPath{display:none}
+.wSteps>div:before{content:'';position:absolute;left:27px;top:14px;bottom:60px;border-left:2px dashed #c4a8e1}
+.wAsk .wGlider{right:0;width:44px}
+.wQuestions summary{font-size:17px}
+.wBridge{height:78px}
+.wBand .wPicture{width:95%;margin:auto}
+.wTabs{margin-bottom:36px}
+.wValues h3{margin-top:6px}
+.wTabs{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.wTabs button{justify-content:center;font-size:15px;padding:12px 6px}
+
+.wDemo{gap:24px}
+.wDemo .wPicture{width:94%}
+.wFinal .wrap{flex-direction:column;align-items:start;gap:22px;padding-bottom:32px}
+.wFinal a{font-size:15px}
+.wQuestions{gap:24px}
+}
+@media(prefers-reduced-motion:reduce){.wings .wAwait{opacity:1;translate:none}}
+
+
