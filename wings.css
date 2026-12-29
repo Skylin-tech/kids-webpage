@@ -33,9 +33,36 @@
 .wVisual .wHeart{width:7%;height:auto;right:6%;top:0;rotate:20deg;color:#ff9bd3;stroke-width:3}
 .wVisual .wCloud{width:23%;height:auto;right:-8%;bottom:6%;color:white;stroke-width:1;animation:breeze 6s ease-in-out infinite}
 .wVisual .wPicture{position:absolute;inset:9% 0 7%;border-radius:58% 42% 41% 59% / 50% 61% 39% 50%;aspect-ratio:auto;border:7px solid white}
+.wVideo{position:absolute;left:-3%;top:-2%;width:108%;aspect-ratio:4/3}
+.wVideo :is(img,canvas){position:absolute;inset:0;display:block;width:100%;height:100%;filter:none;animation:none}
+.wVideo canvas{opacity:0;cursor:pointer}
+.wVideo.ready canvas{opacity:1}
+.wVideo.ready img{visibility:hidden}
+.wVideo video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
+.wVisual:has(.wVideo)>:is(.wSun,.wStar,.wHeart,.wCloud){display:none}
+.wVideo button{position:absolute;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:50px;color:var(--ink);background:var(--gold);font-weight:900}
+.wVideo button:focus-visible{outline:4px solid white;outline-offset:-7px}
+.wSound{top:3%;left:3%;min-height:46px;padding:8px 18px;font-size:16px;box-shadow:0 4px #f4a327}
+.wSound svg{width:21px;height:21px}
+.wVideo .wSound.on{background:white;box-shadow:0 4px #cdb5e8}
+.wPlay{inset:0;margin:auto;width:86px;height:86px;box-shadow:0 6px #f4a327}
+.wPlay svg{width:38px;height:38px;margin-left:5px}
 .wSky.resting *{animation-play-state:paused}
 .wSky.resting .wVisual,.wSky.resting .wText{animation-play-state:running}
 @keyframes wFly{from{opacity:0;transform:translate(18%,10%) rotate(9deg)}}
+/* Hero slides: the old one leaves one way while the new one arrives from the other */
+.wSky.moved :is(.wText,.wVisual){animation:none}
+.wSky:not(.wInner) .wText{view-transition-name:hero-words}
+.wSky:not(.wInner) .wVisual{view-transition-name:hero-picture}
+.site>aside{view-transition-name:designs}
+::view-transition{pointer-events:none}
+::view-transition-group(*),::view-transition-old(root),::view-transition-new(root){animation:none}
+::view-transition-old(hero-words),::view-transition-old(hero-picture){animation:slideOut .24s ease-in both}
+::view-transition-new(hero-words),::view-transition-new(hero-picture){animation:slideIn .6s .2s cubic-bezier(.2,.9,.3,1.15) both}
+::view-transition-image-pair(*){isolation:auto}
+:root{--from:1}:root[data-slide=back]{--from:-1}
+@keyframes slideOut{to{opacity:0;transform:translateX(calc(var(--from)*-130px)) rotate(calc(var(--from)*-2deg))}}
+@keyframes slideIn{from{opacity:0;transform:translateX(calc(var(--from)*170px)) rotate(calc(var(--from)*3deg))}}
 @keyframes wFloat{50%{translate:0 -2.6%;rotate:1.8deg}}
 @keyframes wDash{to{stroke-dashoffset:-160}}
 .wSlope{position:absolute;overflow:visible;bottom:0;left:0;width:100%;height:clamp(50px,6vw,100px);fill:var(--bg);pointer-events:none}
@@ -139,6 +166,8 @@
 .wAsk .wGlider{left:auto;right:7%;top:0}
 }
 @media(max-width:650px){
+.wVisual:has(.wVideo){margin-top:52px}.wVideo .wSound{top:-46px;left:50%;translate:-50% 0;white-space:nowrap;min-height:44px;padding:6px 16px;font-size:14px;gap:7px}
+.wPlay{width:68px;height:68px}
 .theme15 .bar{height:74px}
 .theme15 .bar .btn{padding:10px 13px}
 .wHero{padding-top:26px;gap:24px;padding-bottom:105px}

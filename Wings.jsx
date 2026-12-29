@@ -1,9 +1,12 @@
 import React,{useEffect,useState,useRef} from 'react'
+import {flushSync} from 'react-dom'
 import {ArrowLeft,ArrowRight,Pause,Play,Star,Heart,Sun,Music,Paintbrush,BookOpen,MapPin,Phone,Blocks,Cloud,Flower2,HandHeart,ChevronRight} from 'lucide-react'
 import './wings.css'
 import './wing-pages.css'
+import RhymeVideo from './RhymeVideo.jsx'
 
 const covers=[
+ ['Sing along.','Play along.','Twinkle Twinkle with our little friends. Turn on the sound and sing it together.','rhyme',''],
  ['Little wings.','Big dreams.','A safe, caring place in Kunjandiyur for your little one to play, learn and grow.','/flight.png','Two children flying a cardboard plane'],
  ['Small hands.','Big ideas.','Explore the colours, stories and sounds that make everyday play a chance to learn.','/kids.png','Two children building a block tower'],
  ['A warm','welcome.','Come meet us on Nangavalli Main Road and tell us what your little one needs.',0,'A caregiver welcoming a child']
@@ -36,15 +39,52 @@ function Banner({page,route,enquire,visit,care,map,phone}){
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
  const [slide,change]=useState(0)
  const [auto,setAuto]=useState(!reduce&&!page)
- const [hover,over]=useState(false)
+ const [moved,setMoved]=useState(false)
+ const [seen,setSeen]=useState(true)
+ const hero=useRef(null)
+ const touch=useRef(null)
+ const [singing,sing]=useState(!reduce)
+ const onVideo=!page&&slide===0
+ // Old slide leaves one way while the new one comes in from the other.
+ function go(to,back=false){
+ const next=(to+covers.length)%covers.length
+ if(next===slide)return
+ if(next===0)sing(!reduce)
+ if(reduce||!document.startViewTransition)return change(next)
+ document.documentElement.dataset.slide=back?'back':'next'
+ const start=()=>document.startViewTransition(()=>flushSync(()=>{setMoved(true);change(next)})).ready.catch(()=>{})
+ // Wait for the picture so that it never slides in half loaded.
+ const src=covers[next][3]
+ if(!String(src).startsWith('/'))return start()
+ const picture=new Image()
+ picture.src=src
+ picture.decode().then(start,start)
+ }
+ // Picture slides move every 3 seconds. The video slide moves on when the song ends.
  useEffect(()=>{
- if(!auto||hover)return
- const timer=setInterval(()=>change(s=>(s+1)%3),9000)
- return ()=>clearInterval(timer)
- },[auto,hover])
+ if(page||!auto||!seen||slide===0)return
+ const timer=setTimeout(()=>go(slide+1),3000)
+ return ()=>clearTimeout(timer)
+ },[page,auto,seen,slide])
+ useEffect(()=>{
+ if(page)return
+ covers.forEach(c=>{if(String(c[3]).startsWith('/'))new Image().src=c[3]})
+ if(!window.IntersectionObserver)return
+ const observer=new IntersectionObserver(([entry])=>setSeen(entry.isIntersecting),{threshold:.3})
+ observer.observe(hero.current)
+ return ()=>observer.disconnect()
+ },[page])
+ function swipe(e){
+ const from=touch.current,to=e.changedTouches[0]
+ touch.current=null
+ if(!from||page)return
+ const x=to.clientX-from.clientX
+ if(Math.abs(x)>50&&Math.abs(x)>1.5*Math.abs(to.clientY-from.clientY))go(slide+(x<0?1:-1),x>0)
+ }
  const [a,b,caption,img,alt]=page?inside[route==='#visit'?6:page]:covers[slide]
- function choose(i){change((i+3)%3);setAuto(false)}
- return <section className={'wSky '+(page?'wInner':'')+(!auto&&!page?' resting':'')} onMouseEnter={e=>over(e.currentTarget.matches(":hover")&&matchMedia("(hover: hover)").matches)} onMouseLeave={()=>over(false)}>
+ const running=onVideo?singing:auto
+ function toggle(){setAuto(!running);if(onVideo)sing(!running)}
+ return <section className={'wSky '+(page?'wInner':'')+(!auto&&!page?' resting':'')+(moved?' moved':'')} ref={hero} onTouchStart={e=>{touch.current=e.touches.length===1?{clientX:e.touches[0].clientX,clientY:e.touches[0].clientY}:null}} onTouchEnd={swipe}>
  <div className="wrap wHero">
  <div className="wMessage">
  <a className="wOpen" href="#admissions"><Sun size={22}/>Admissions open · 2026–2027</a>
@@ -56,12 +96,12 @@ function Banner({page,route,enquire,visit,care,map,phone}){
  <div className="wSun"/>
  <svg className="wTrail" viewBox="0 0 600 500" aria-hidden="true"><path d="M-95 398C45 490 77 314 17 332S31 496 312 455 667 256 610 125Q585 70 512 93" fill="none" stroke="white" opacity=".78" strokeWidth="2.5" strokeDasharray="7 9" strokeLinecap="round"/></svg>
  <Star className="wStar" fill="currentColor"/><Heart className="wHeart"/><Cloud className="wCloud" fill="currentColor"/>
- {typeof img==='string'?<img src={img} alt={alt}/>:<Picture n={img}/>}
+ {onVideo?<RhymeVideo playing={singing} setPlaying={on=>{sing(on);setAuto(on)}} onFinish={()=>go(1)}/>:typeof img==='string'?<img src={img} alt={alt}/>:<Picture n={img}/>}
  </div>
- {!page&&<div className="wControls"><button aria-label="Previous slide" onClick={()=>choose(slide-1)}><ArrowLeft/></button>
- {covers.map(([title],i)=><button key={i} className="wDot" aria-label={title} aria-pressed={i===slide} onClick={()=>choose(i)}/>)}
- <button aria-label="Next slide" onClick={()=>choose(slide+1)}><ArrowRight/></button>
- <button aria-label={auto?'Pause slideshow':'Play slideshow'} onClick={()=>{over(false);setAuto(!auto)}}>{auto?<Pause/>:<Play/>}</button></div>}
+ {!page&&<div className="wControls"><button aria-label="Previous slide" onClick={()=>go(slide-1,true)}><ArrowLeft/></button>
+ {covers.map(([title],i)=><button key={i} className="wDot" aria-label={title} aria-pressed={i===slide} onClick={()=>go(i,i<slide)}/>)}
+ <button aria-label="Next slide" onClick={()=>go(slide+1)}><ArrowRight/></button>
+ <button aria-label={(running?'Pause ':'Play ')+(onVideo?'video':'slideshow')} onClick={toggle}>{running?<Pause/>:<Play/>}</button></div>}
  </div>
  <svg className="wSlope" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-12 45Q200 118 474 56T973 55T1452 22V120H-12Z"/></svg>
  </section>
