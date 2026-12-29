@@ -10,7 +10,9 @@ import './worlds.css'
 import Adventure from './Adventure.jsx'
 import {HomeContent,SchoolFooter} from './Home.jsx'
 
-import Wings from './Wings.jsx'
+import Wings from './WingsPage.jsx'
+import {qrToken} from './events/api.js'
+const Admin=React.lazy(()=>import('./events/Admin.jsx'))
 const pages=['Home','About Us','Day Care','Admissions','Contact','Enquire Now']
 const themes=['Rainbow','Storybook','Sunshine','Pop','Scrapbook','Ocean','Orbit','Postcard','Mosaic','Parade','Skyride','Express','Firefly','Showtime','Paintbox','Wings']
 const address='2/2/5B Nangavalli Main Road Kunjandiyur'
@@ -32,12 +34,14 @@ function App(){
  const [route,change]=useState(location.hash)
  const [open,toggle]=useState(false)
  const [picker,pick]=useState(false)
- const theme=Math.max(0,themes.indexOf(new URLSearchParams(location.search).get('design')))
+ const selected=themes.indexOf(new URLSearchParams(location.search).get('design'))
+ const theme=qrToken||selected<0?15:selected
  const links=pages.map(p=>'#'+p.toLowerCase().replace(' ','-'))
  const page=route==="#visit"?5:Math.max(0,links.indexOf(route))
- useEffect(()=>{const go=()=>{change(location.hash);window.scrollTo(0,0);toggle(false);pick(false)};window.addEventListener('hashchange',go);return ()=>window.removeEventListener('hashchange',go)},[])
+ useEffect(()=>{const go=()=>{change(location.hash);if(theme!==15)window.scrollTo(0,0);toggle(false);pick(false)};window.addEventListener('hashchange',go);return ()=>window.removeEventListener('hashchange',go)},[])
  const enquire=<a href={links[5]} className="btn">Enquire Now <ArrowRight size={20}/></a>
  const phone=<a href={call} className="phone"><Phone size={19}/>9791846364</a>
+ const selector=<aside className={picker?"expanded":""}>{picker&&themes.map((t,i)=><a key={t} aria-current={theme===i?'true':undefined} href={'/?design='+t+(theme===15?'':route)}><span className={'preview v'+i}/>{(i+1)+'. '+(['Classroom','Storybook','Garden','Enrolment','Family'][i]||t)}</a>)}<button aria-label="Choose design" onClick={()=>pick(!picker)} aria-expanded={picker}>{picker?<X size={18}/>:<Palette size={18}/>} <span>Designs · {theme+1}/{themes.length}</span></button></aside>
  const nav=<nav className={open?'open':''}>{pages.slice(0,5).map((p,i)=><a key={p} onClick={()=>toggle(false)} href={links[i]} aria-current={page===i?'page':undefined}>{p}</a>)}</nav>
  const badge=<a className="badge" href={links[3]}><Sun size={21} fill="#ffb011"/> Admissions Open 2026–2027</a>
  const title=route==="#visit"?<h1>Request <span>a visit</span></h1>:<h1>{titles[page][0]} <span>{titles[page][1]}</span></h1>
@@ -49,6 +53,7 @@ function App(){
  const headings=[['Little hands,','big discoveries.'],['A happy place','to grow.'],['Play, laugh,','grow together.'],['Come play','with us!'],['Care that feels','like home.']]
  const heading=page||theme>=5?title:<h1>{headings[theme][0]} <span>{headings[theme][1]}</span></h1>
  const visit=<a className="visit" href="#visit"><MapPin size={19}/>Request a visit</a>
+ if(theme===15)return <div className="site theme15 page0"><Wings {...{map,address,Logo,phone,open,toggle,enquire,visit,care}}/>{!qrToken&&selector}</div>
  const mainActions=page?actions:<div className="actions">{enquire}{visit}</div>
  const info=<>{badge}{heading}{care}{body}{mainActions}</>
  const dock=<div className="shortcuts wrap">{[[Blocks,'Explore day care',links[2]],[Heart,'Admissions',links[3]],[MapPin,'Find us',links[4]],[Phone,'9791846364',call]].map(([Icon,label,url])=><a key={url} href={url}><Icon/>{label}<ArrowRight size={18}/></a>)}</div>
@@ -62,15 +67,15 @@ function App(){
  ][theme]
  return <div className={'site theme'+theme+' page'+page}>
  {theme<5&&theme!==2&&<div className="strip"><div className="wrap"><a href={map}><MapPin size={16}/> Kunjandiyur</a><a href={links[2]}>Glittering Play School · Day Care</a>{phone}</div></div>}<header><div className="wrap bar"><Logo/>{nav}{page===5?phone:enquire}<button className="menu" aria-label="Navigation" aria-expanded={open} onClick={()=>toggle(!open)}>{open?<X/>:<Menu/>}</button></div></header>
-  {theme===15?<Wings key={route} {...{page,route,links,map,address,phone,enquire,visit,care,Form,ParentTools}}/>:<main key={route}>
+  <main key={route}>
  {page===0&&theme<5?<>{hero}{theme!==3&&dock}
 </>:<World {...{page,theme,links,scene,care,badge,enquire,visit,phone,route}}/>} {page===0?<HomeContent {...{theme,visit,enquire,phone,map,address,Buddy}}/>:page!==5&&<section className="parents wrap"><div><h2>Questions from parents</h2>{visit}</div><div>
  <details><summary>Do you offer preschool classes?</summary><p>Glittering Play School offers day care only for 2026–2027.</p></details>
  <details><summary>What are the hours and fees?</summary><p>Call <a href={call}>9791846364</a> to check timings, fees and availability for your child’s age.</p></details>
  <details><summary>How can I visit?</summary><p>Request a visit and wait for the school to confirm a time. You’ll find us at <a href={map}>{address} ↗</a>.</p></details>
- </div></section>}</main>}
+ </div></section>}</main>
  <SchoolFooter {...{theme,Logo,links,pages,address,map,phone,visit,Buddy}}/>
- <aside className={picker?"expanded":""}>{picker&&themes.map((t,i)=><a key={t} aria-current={theme===i?'true':undefined} href={'?design='+t+route}><span className={'preview v'+i}/>{(i+1)+'. '+(['Classroom','Storybook','Garden','Enrolment','Family'][i]||t)}</a>)}<button aria-label="Choose design" onClick={()=>pick(!picker)} aria-expanded={picker}>{picker?<X size={18}/>:<Palette size={18}/>} <span>Designs · {theme+1}/{themes.length}</span></button></aside>
+ {selector}
  </div>
 }
 function Buddy({n}){
@@ -158,7 +163,7 @@ function World(props){
  return <section className={'world w'+t}>{layouts[t]}</section>
 }
 
-createRoot(document.getElementById('root')).render(<App/>)
+createRoot(document.getElementById('root')).render(location.pathname.split('/')[1]==='admin'?<React.Suspense fallback="Loading…"><Admin/></React.Suspense>:<App/>)
 
 
 

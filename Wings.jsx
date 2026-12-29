@@ -114,7 +114,7 @@ function PlayLab({extra=false}){
  return <section className="wLab"><div className="wrap">
  <h2>How little ones learn</h2><p>Choose a play idea to try together at home.</p>
  <div className="wTabs">{choices.map(([Icon,name],i)=><button key={name} aria-pressed={i===item} onClick={()=>pick(i)}><Icon/>{name}</button>)}</div>
- <div className="wPair wDemo" key={item} aria-live="polite">{item===4?<img className="wBlockKids" src="/kids.png" alt="Children playing with blocks"/>:<Picture n={n}/>}<div><h3>{heading}</h3><p>{copy}</p><button className="wLink" onClick={()=>pick((item+1)%4)}>Next activity <ArrowRight/></button></div></div>
+ <div className="wPair wDemo" key={item} aria-live="polite">{item===4?<img className="wBlockKids" src="/kids.png" alt="Children playing with blocks"/>:<Picture n={n}/>}<div><h3>{heading}</h3><p>{copy}</p><button className="wLink" onClick={()=>pick((item+1)%choices.length)}>Next activity <ArrowRight/></button></div></div>
  </div></section>
 }
 function FlightPath({type}){
@@ -239,3 +239,5 @@ function InnerJourney(props){
  </div>
 }
 
+
+export { Banner, Questions, PlayLab, LittleBee }

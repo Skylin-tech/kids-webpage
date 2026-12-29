@@ -1,0 +1,702 @@
+html:has(.theme15) {
+  scroll-behavior: smooth;
+  scroll-padding-top: 86px;
+}
+.site.theme15 {
+  overflow: clip;
+  --hot: #6525ab;
+  --bg: #fffcf6;
+}
+.theme15 header {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  box-shadow: 0 4px 18px #2b074d0b;
+}
+.theme15 .bar {
+  width: min(94%, 1380px);
+  gap: 12px;
+}
+.theme15 nav {
+  gap: clamp(12px, 1.55vw, 30px);
+  font-size: clamp(14px, 1.15vw, 18px);
+}
+.theme15 nav.open {
+  animation: enter 0.3s;
+}
+.theme15 .logo {
+  white-space: nowrap;
+}
+.wings .offstage * {
+  animation-play-state: paused !important;
+}
+.theme15 .wAbout {
+  grid-template-columns: 43% 1fr;
+  gap: 6%;
+}
+.schoolArt {
+  position: relative;
+}
+.schoolArt img:first-child {
+  display: block;
+  width: 100%;
+  border: 16px solid #cee7f9;
+  border-radius: 48px;
+  aspect-ratio: 1.32;
+  object-fit: cover;
+}
+.schoolArt img + img {
+  position: absolute;
+  left: -4%;
+  bottom: -5%;
+  animation: wFloat 4s infinite;
+}
+.wings :is(.wLab, .artists) .wPicture {
+  background-image: url(/wings/moments.webp);
+}
+.wings .wKicker {
+  color: #007b73;
+}
+.wings .wBlockKids {
+  max-width: 100%;
+  display: block;
+}
+.wings h2 {
+  font-size: clamp(34px, 3.5vw, 58px);
+}
+.beliefs,
+.rhythm > div,
+.photos > div,
+.movieGrid,
+.eventPair {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.beliefs > div,
+.rhythm > div > div {
+  border-radius: 22px;
+  padding: 19px;
+  background: #ffebec;
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 0.35s;
+}
+.beliefs > div:nth-child(2),
+.rhythm > div > div:nth-child(3n + 1) {
+  background: #fff2ce;
+}
+.beliefs > div:nth-child(3),
+.rhythm > div > div:nth-child(4) {
+  background: #dcf6e8;
+}
+.beliefs > div:nth-child(4),
+.rhythm > div > div:nth-child(6) {
+  background: #efe5ff;
+}
+.beliefs > div:hover {
+  transform: translateY(-5px) rotate(-1deg);
+}
+.wings .beliefs h3 {
+  font-size: 21px;
+  margin: 0 0 6px;
+}
+.wings .beliefs svg {
+  display: block;
+  background: white;
+  border-radius: 50%;
+  padding: 12px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 18px;
+}
+.why .beliefs {
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 32px;
+}
+.rhythm,
+.tour,
+.competition,
+.photos,
+.admit,
+.why {
+  padding-block: clamp(52px, 6vw, 100px);
+}
+.competition {
+  background: #fff3df;
+  color: #243746;
+}
+.competition .wrap {
+  max-width: 1120px;
+}
+.eventPair {
+  grid-template-columns: 1fr minmax(380px, 45%);
+  gap: 7%;
+  align-items: center;
+  margin-top: 36px;
+}
+.eventPair article {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.eventPair + .eventPair {
+  margin-top: 56px;
+  border-top: 2px dashed #e8cba0;
+  padding-top: 48px;
+}
+.eventQR {
+  width: min(100%, 430px);
+  margin: auto;
+  padding: clamp(20px, 3vw, 36px);
+  background: #fffdf9;
+  border-radius: 32px;
+  text-align: center;
+  box-shadow: 0 12px 0 #ffde9f, 0 15px 35px #80531212;
+  overflow-wrap: anywhere;
+}
+.wings .eventQR h3 {
+  margin: 0;
+  color: var(--ink);
+}
+.wings .eventQR p {
+  margin: 10px auto 0;
+  font-size: 17px;
+}
+.wings .eventQR p:first-of-type {
+  color: #007b73;
+  font-weight: 800;
+  margin: 6px auto 18px;
+}
+.eventQR img {
+  display: block;
+  width: min(100%, 280px);
+  height: auto;
+  margin: auto;
+  border: 2px solid #f2e7d3;
+  border-radius: 18px;
+}
+.eventPair article > div:not(.artists),
+.eventPair article > a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block: 12px;
+}
+.eventPair article p {
+  white-space: pre-line;
+}
+.artists {
+  position: relative;
+  margin-bottom: 36px;
+  rotate: -3deg;
+}
+.artists .wPicture {
+  background-position: 99% 1%;
+  border: 10px solid white;
+  box-shadow: 0 10px 0 #ffd99d;
+}
+.artists svg {
+  width: 17%;
+  height: auto;
+  position: absolute;
+  left: -5%;
+  top: 0;
+  color: #673a8a;
+  fill: #ffcb44;
+  animation: wFloat 4s infinite;
+}
+.artists svg + svg {
+  left: 90%;
+  top: 76%;
+  fill: #ff858b;
+  animation-delay: -2s;
+}
+.eventArt {
+  width: 100%;
+  border-radius: 24px;
+  max-height: 480px;
+  object-fit: contain;
+}
+.entry,
+.theme15 .entry {
+  width: 100%;
+  max-width: 470px;
+  margin: auto;
+  background: #fff8ee;
+  color: #26353a;
+  font:
+    500 14px 'Nunito Variable',
+    sans-serif;
+  padding: 30px 28px;
+  box-shadow: 0 18px 50px #995f1917;
+  border-radius: 21px;
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+}
+.wings .entry h3 {
+  font: 700 25px 'Fredoka Variable';
+  margin: 0;
+}
+.wings .entry p {
+  color: #008e80;
+  font: 600 14px 'Nunito Variable';
+  margin: 5px 0 16px;
+}
+.entry fieldset {
+  border: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.entry label {
+  margin: 10px 0 0;
+  font: 500 14px 'Nunito Variable';
+}
+.entry input {
+  border: none;
+  background: white;
+  padding: 9px;
+  margin: 3px 0 0;
+  font: 500 12px 'Nunito Variable';
+  border-radius: 7px;
+}
+.entry input::placeholder {
+  color: #75878e;
+}
+.roles,
+.rowLabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+.entry button {
+  padding: 7px;
+  color: #006d65;
+  font-weight: 800;
+}
+.roles {
+  border-radius: 24px;
+  background: #f4eada;
+  padding: 3px;
+}
+.roles button {
+  flex: 1;
+  border-radius: 24px;
+  font-size: 13px;
+}
+.roles [aria-pressed='true'] {
+  background: white;
+  box-shadow: 0 2px 4px #68382214;
+}
+.entry .another {
+  padding-left: 0;
+  margin-top: 6px;
+}
+.entry .consent {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  font-size: 12px;
+}
+.entry .consent input {
+  width: auto;
+  accent-color: #00796b;
+}
+.entry details {
+  padding: 0;
+  margin: 9px 0;
+  border: 0;
+  font-size: 12px;
+}
+.entry summary {
+  font: 700 12px 'Nunito Variable';
+  color: #007368;
+}
+.entry [role='alert'] {
+  color: #aa1923;
+}
+.entry .send {
+  width: 100%;
+  border-radius: 50px;
+  color: white;
+  background: #ffa438;
+  font: 700 16px 'Fredoka Variable';
+  padding: 12px;
+  margin-top: 10px;
+}
+.entry .send:hover {
+  background: #e57613;
+}
+.success {
+  text-align: center !important;
+}
+.success i {
+  position: absolute;
+  top: -15px;
+  width: 9px;
+  height: 14px;
+  display: block;
+  animation: celebrate 2.2s both;
+}
+@keyframes celebrate {
+  to {
+    transform: translateY(560px) rotate(680deg);
+  }
+}
+.pass {
+  margin: 20px 0;
+}
+.pass img {
+  display: block;
+  width: 152px;
+  margin: auto;
+}
+.invite > a {
+  display: block;
+  padding: 18px;
+}
+.rhythm > div {
+  grid-template-columns: repeat(7, 1fr);
+  margin: 30px auto 18px;
+}
+.rhythm > div > div {
+  min-width: 0;
+  overflow: hidden;
+  text-align: center;
+  font-weight: 850;
+  padding: 0 0 16px;
+  transition: none;
+}
+.rhythm > div span {
+  display: block;
+  padding: 0 8px;
+}
+.rhythm img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin-bottom: 14px;
+}
+.tour,
+.admit {
+  background: linear-gradient(120deg, #dff8ef, #fff9ed);
+}
+.photos > div,
+.movieGrid {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 28px;
+}
+.photos button,
+.movieGrid button {
+  padding: 0;
+  position: relative;
+  text-align: left;
+  font: 800 23px var(--head);
+}
+.movieGrid video {
+  width: 100%;
+  display: block;
+  border-radius: 26px;
+  margin-bottom: 12px;
+}
+.movieGrid span {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 56px;
+  height: 56px;
+  background: white;
+  border-radius: 50%;
+  transition: scale 0.25s;
+}
+.movieGrid button:hover span {
+  scale: 1.16;
+}
+.photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 24px;
+}
+.photos button {
+  cursor: zoom-in;
+}
+.showcase {
+  width: min(92%, 880px);
+  border: 0;
+  padding: 12px;
+  border-radius: 28px;
+  overflow: visible;
+  color: #321355;
+  text-align: center;
+}
+.showcase::backdrop {
+  background: #190c32db;
+}
+.showcase video {
+  width: 100%;
+  display: block;
+  border-radius: 18px;
+  max-height: 78vh;
+}
+.showcase button {
+  padding: 10px;
+  color: #502299;
+  font-weight: 900;
+}
+.showcase .exit {
+  position: absolute;
+  z-index: 3;
+  right: -6px;
+  top: -22px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+}
+.showcase img {
+  display: block;
+  width: 100%;
+  object-fit: contain;
+  border-radius: 18px;
+  max-height: 72vh;
+  margin: auto;
+}
+.admit img {
+  width: 100%;
+  display: block;
+}
+.admit form {
+  margin: 0;
+  width: 100%;
+}
+.musicBox {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  background: white;
+  border-radius: 44px;
+  box-shadow: 0 5px 24px #29094826;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  z-index: 5;
+}
+.musicBox button {
+  display: flex;
+  align-items: center;
+  padding: 13px 4px;
+  gap: 8px;
+  font: 600 15px 'Fredoka Variable';
+}
+.musicBox input {
+  width: 82px;
+  padding: 0;
+  margin: 0;
+  accent-color: #6926b1;
+}
+.playing svg {
+  animation: wFloat 1s infinite;
+}
+@media (max-width: 1100px) {
+  .theme15 .bar .btn {
+    padding: 12px;
+    font-size: 14px;
+  }
+  .theme15 .logo {
+    font-size: 24px;
+  }
+  .theme15 .logo svg {
+    width: 46px;
+  }
+  .theme15 .wAbout {
+    grid-template-columns: 1fr;
+  }
+  .schoolArt {
+    width: min(90%, 520px);
+    margin: auto;
+  }
+  .rhythm > div {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 930px) {
+  .eventPair {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .eventPair article {
+    max-width: 470px;
+    margin: auto;
+    width: 100%;
+  }
+  .why .beliefs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .theme15 .wAbout {
+    gap: 36px;
+  }
+  .movieGrid span {
+    width: 38px;
+    height: 38px;
+  }
+  .wings .wFinal .wrap {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+@media (max-width: 650px) {
+  .theme15 .bar {
+    gap: 4px;
+    height: 68px;
+  }
+  .theme15 .bar .btn {
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+  .theme15 .bar .btn svg {
+    display: none;
+  }
+  .theme15 .logo {
+    font-size: 21px;
+  }
+  .theme15 .logo svg {
+    width: 40px;
+  }
+  .theme15 .logo small {
+    font-size: 14px;
+  }
+  .musicBox span {
+    display: none;
+  }
+  .musicBox {
+    left: 8px;
+    bottom: 9px;
+    padding: 0 10px;
+  }
+  .rhythm > div,
+  .photos > div {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .movieGrid,
+  .beliefs,
+  .why .beliefs {
+    grid-template-columns: 1fr;
+  }
+  .theme15 .entry {
+    padding: 24px 17px;
+  }
+  .entry input {
+    font-size: 16px;
+  }
+  .eventPair article {
+    order: 2;
+  }
+  .competition .wrap {
+    width: 92%;
+  }
+  .invite .competition {
+    padding-top: 20px;
+  }
+  .invite h2,
+  .invite .wKicker {
+    display: none;
+  }
+  .invite .eventPair {
+    margin: 0;
+  }
+  .showcase {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.theme15) {
+    scroll-behavior: auto;
+  }
+}
+.wings .wAbout,
+.wings .admit {
+  overflow-wrap: anywhere;
+}
+.wings .admit img {
+  aspect-ratio: 1.5;
+  object-fit: contain;
+}
+.wings .wFinal .wrap {
+  flex-wrap: wrap;
+}
+.theme15 .invite {
+  min-height: 100vh;
+  background: #fff3df;
+}
+.theme15 .invite .competition {
+  padding-top: 28px;
+}
+@media (max-width: 365px) {
+  .theme15 .bar .btn {
+    font-size: 12px;
+    padding: 9px;
+  }
+  .theme15 .bar .menu {
+    padding: 0;
+  }
+}
+
+.wings .wJourney .wBeeTrail {
+  height: clamp(75px, 8vw, 118px);
+  margin: 0 auto;
+}
+.wings .photos {
+  padding-top: 28px;
+}
+.launch {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .launch {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    pointer-events: none;
+    background: #fffaf1;
+    font: 700 30px 'Fredoka Variable';
+    animation: wLaunch 0.72s forwards;
+  }
+  .launch img {
+    width: 84px;
+    animation: wLift 0.72s forwards;
+  }
+  @keyframes wLaunch {
+    0%,
+    52% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+  @keyframes wLift {
+    0% {
+      scale: 0.6;
+      rotate: -14deg;
+    }
+    50% {
+      scale: 1.1;
+    }
+    100% {
+      translate: 0 -36px;
+    }
+  }
+}

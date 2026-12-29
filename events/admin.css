@@ -1,0 +1,222 @@
+.dash {
+  display: grid;
+  grid-template-columns: 218px minmax(0, 1fr);
+  font:
+    600 15px 'Nunito Variable',
+    sans-serif;
+  color: #1c3248;
+  background: #f2f6fa;
+  min-height: 100vh;
+  --head: 'Nunito Variable';
+}
+.dash main {
+  padding: clamp(18px, 4vw, 50px);
+}
+.dash .rail {
+  background: #172943;
+  color: white;
+  padding: 24px 14px;
+}
+.dash h1 {
+  font-size: 32px;
+  margin: 10px auto 10px 0;
+  letter-spacing: -1px;
+}
+.dash h2 {
+  font-size: 22px;
+  letter-spacing: -0.6px;
+  margin: 14px 0;
+}
+.dash h3 {
+  font: 700 27px 'Fredoka Variable';
+  padding: 0 12px 24px;
+}
+.dash p {
+  font: inherit;
+  line-height: 1.5;
+  color: #50647b;
+  margin: 14px 0;
+}
+.dash .ops,
+.dash article {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.dash button,
+.dash a {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  background: #ecf3f7;
+  color: #163c54;
+  border-radius: 10px;
+  font-weight: 800;
+  padding: 10px 14px;
+}
+.dash .rail button {
+  width: 100%;
+  padding: 13px;
+  background: transparent;
+  color: white;
+}
+.dash .primary,
+.dash [aria-pressed='true'],
+.dash .rail button:hover {
+  background: #00796e;
+  color: white;
+}
+.dash button:hover {
+  filter: brightness(0.93);
+}
+.dash .notice {
+  background: #fff2cf;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.dash .metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+  gap: 12px;
+  margin: 22px auto 38px;
+}
+.dash .metrics > div,
+.dash article,
+.dash .sheet,
+.dash form {
+  background: white;
+  border-radius: 18px;
+  padding: 20px;
+  border: 1px solid #e0e7ef;
+  box-shadow: 0 5px 20px #28416605;
+}
+.dash strong {
+  display: block;
+  color: #00796e;
+  font: 800 32px 'Nunito Variable';
+}
+.dash article img {
+  width: 170px;
+  max-height: 180px;
+  object-fit: contain;
+}
+.dash article > div {
+  flex: 1;
+  min-width: min(220px, 100%);
+  overflow-wrap: anywhere;
+}
+.dash article .ops {
+  margin-bottom: 0;
+}
+.dash .sheet {
+  overflow: auto;
+  padding: 12px;
+}
+.dash table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+}
+.dash th,
+.dash td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+.dash td {
+  min-width: 97px;
+}
+.dash input,
+.dash textarea,
+.dash select {
+  font: inherit;
+  background: white;
+  border: 1px solid #cbd7e3;
+  color: inherit;
+  padding: 10px;
+  border-radius: 9px;
+  width: 100%;
+  margin: 5px 0;
+}
+.dash .ops input,
+.dash select {
+  width: auto;
+  max-width: 100%;
+}
+.dash input[type='checkbox'] {
+  width: auto;
+  margin-right: 8px;
+}
+.dash label {
+  margin: 7px 0;
+}
+.dash dialog {
+  padding: 0;
+  width: min(95%, 540px);
+  border: none;
+  border-radius: 20px;
+  color: inherit;
+}
+.dash dialog::backdrop {
+  background: #0c20377a;
+}
+.dash form {
+  width: 100%;
+  padding: 28px;
+}
+.dash.login {
+  display: grid;
+  grid-template-columns: 1fr;
+  place-items: center;
+  padding: 18px;
+  background: linear-gradient(145deg, #a9f1e7, #f2faff 50%, #f5dfef);
+}
+.dash.login form {
+  max-width: 420px;
+  padding: 36px;
+}
+.dash.login button {
+  width: 100%;
+  justify-content: center;
+  margin-top: 15px;
+}
+.dash video {
+  width: min(100%, 500px);
+  border-radius: 18px;
+}
+.dash article {
+  width: auto;
+  text-align: left;
+  z-index: auto;
+}
+.dash .notice {
+  position: sticky;
+  top: 8px;
+  z-index: 3;
+}
+@media (max-width: 800px) {
+  .dash {
+    display: block;
+  }
+  .dash .rail {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+  .dash .rail h3 {
+    display: none;
+  }
+  .dash .rail button {
+    font-size: 13px;
+    width: auto;
+    padding: 6px;
+    gap: 5px;
+  }
+  .dash .rail button svg {
+    width: 15px;
+  }
+}
