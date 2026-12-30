@@ -1,6 +1,13 @@
 import React, { useState } from 'react'
 import { ArrowRight, MessageCircle } from 'lucide-react'
-import { request, requestKey } from './api'
+import { request, requestKey, frontendOnly } from './api'
+
+const whatsapp = (d) =>
+  'https://wa.me/919791846364?text=' +
+  encodeURIComponent(
+    'Hello Glittering Play School! I’m ' + d.parent + '. ' + d.message +
+      (frontendOnly ? '\n' + (d.kind === 'Visit' ? 'Visit request' : 'Admission enquiry') + ' · Mobile: ' + d.mobile : ''),
+  )
 
 export default function Enquiry({ visit }) {
   const [id, setId] = useState(requestKey)
@@ -17,6 +24,11 @@ export default function Enquiry({ visit }) {
       kind: visit ? 'Visit' : 'Admission',
       message: values.get('message').trim(),
     }
+    if (frontendOnly) {
+      window.open(whatsapp(data), '_blank', 'noopener')
+      setSaved(data)
+      return
+    }
     setBusy(true)
     setError('')
     try {
@@ -29,13 +41,14 @@ export default function Enquiry({ visit }) {
     }
   }
   if (saved) {
-    const text = 'Hello Glittering Play School! I’m ' + saved.parent + '. ' + saved.message
     return (
       <div className="enquirySent" role="status">
-        <h3>{visit ? 'Visit request received' : 'Enquiry received'}</h3>
-        <p>Thank you, {saved.parent}. The school has your message and phone number.
+        <h3>{frontendOnly ? 'One more step' : visit ? 'Visit request received' : 'Enquiry received'}</h3>
+        <p>{frontendOnly
+          ? 'Press Send in WhatsApp so the school gets your message. If WhatsApp did not open, use the button below.'
+          : 'Thank you, ' + saved.parent + '. The school has your message and phone number.'}
           {visit && ' Please wait for the school to confirm a time before visiting.'}</p>
-        <a className="btn" href={'https://wa.me/919791846364?text=' + encodeURIComponent(text)}
+        <a className="btn" href={whatsapp(saved)}
            target="_blank" rel="noopener noreferrer">Open WhatsApp <MessageCircle size={19} /></a>
         <button className="wLink" onClick={() => { setId(requestKey()); setSaved(null) }}>Send another message</button>
       </div>

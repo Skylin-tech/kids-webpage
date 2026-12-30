@@ -23,7 +23,9 @@ export const dateTime = (v) =>
         minute: '2-digit',
       })
     : 'To be announced'
-export const qrToken = location.pathname.match(/^\/r\/([^/]+)/)?.[1]
+// Set on hosts without the Express server, such as Netlify: no events, enquiries go to WhatsApp.
+export const frontendOnly = import.meta.env.VITE_FRONTEND_ONLY === 'true'
+export const qrToken = !frontendOnly && location.pathname.match(/^\/r\/([^/]+)/)?.[1]
 export function requestKey() {
   return (
     crypto.randomUUID?.() ||

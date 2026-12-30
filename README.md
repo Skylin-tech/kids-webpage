@@ -26,6 +26,10 @@ For production set `NODE_ENV=production`, `ADMIN_PASSWORD`, `PUBLIC_BASE_URL`, `
 
 Enquiries open a WhatsApp draft for the school number. Visit requests require confirmation from the school.
 
+## Netlify (frontend only)
+
+`netlify.toml` builds the site with `VITE_FRONTEND_ONLY=true`. This hides events, registration and staff sign-in and sends enquiries to WhatsApp, because the Express server and database do not run on Netlify. Remove the variable once the backend is hosted. Local development is unaffected.
+
 ## Hero rhyme video
 
 `public/rhyme.mp4` is a 30-second "Twinkle Twinkle Little Star" (public-domain rhyme). Everything is generated from `video/` using the artwork in `public/`, Python (numpy, opencv-python, pillow, imageio-ffmpeg), Chrome and the Windows Zira voice. To rebuild it, pick any work folder outside the project:

@@ -11,7 +11,7 @@ import Adventure from './Adventure.jsx'
 import {HomeContent,SchoolFooter} from './Home.jsx'
 
 import Wings from './WingsPage.jsx'
-import {qrToken} from './events/api.js'
+import {qrToken,frontendOnly} from './events/api.js'
 const Admin=React.lazy(()=>import('./events/Admin.jsx'))
 const pages=['Home','About Us','Day Care','Admissions','Contact','Enquire Now']
 const themes=['Rainbow','Storybook','Sunshine','Pop','Scrapbook','Ocean','Orbit','Postcard','Mosaic','Parade','Skyride','Express','Firefly','Showtime','Paintbox','Wings']
@@ -163,7 +163,7 @@ function World(props){
  return <section className={'world w'+t}>{layouts[t]}</section>
 }
 
-createRoot(document.getElementById('root')).render(location.pathname.split('/')[1]==='admin'?<React.Suspense fallback="Loading…"><Admin/></React.Suspense>:<App/>)
+createRoot(document.getElementById('root')).render(!frontendOnly&&location.pathname.split('/')[1]==='admin'?<React.Suspense fallback="Loading…"><Admin/></React.Suspense>:<App/>)
 
 
 

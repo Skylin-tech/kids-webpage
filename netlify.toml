@@ -1,0 +1,21 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+  # The Express server does not run here: hides events and staff pages and sends
+  # enquiries to WhatsApp. Remove this line once the backend is hosted.
+  VITE_FRONTEND_ONLY = "true"
+
+# Pages handled in the browser. /api is left out on purpose so that a missing
+# backend returns a clear 404 instead of the home page.
+[[redirects]]
+  from = "/admin/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/r/*"
+  to = "/index.html"
+  status = 200

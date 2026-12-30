@@ -15,14 +15,14 @@ import {
 import { Banner, Questions, PlayLab, LittleBee } from './Wings'
 import Events from './events/Registration'
 import Enquiry from './events/Enquiry'
-import { qrToken } from './events/api'
+import { qrToken, frontendOnly } from './events/api'
 import './single.css'
 
 const reduced = () => matchMedia('(prefers-reduced-motion:reduce)').matches
 const nav = [
   ['home', 'Home'],
   ['about-us', 'About'],
-  ['events', 'Events'],
+  ...(frontendOnly ? [] : [['events', 'Events']]),
   ['day-care', 'Activities'],
   ['gallery', 'Gallery'],
   ['admissions', 'Admissions'],
@@ -300,8 +300,8 @@ export default function WingsPage({ Logo, phone, map, address, open, toggle, enq
               </a>
             ))}
           </nav>
-          <a href="#events" className="btn" onClick={() => toggle(false)}>
-            Register Now <ArrowRight size={17} />
+          <a href={frontendOnly ? '#enquire-now' : '#events'} className="btn" onClick={() => toggle(false)}>
+            {frontendOnly ? 'Enquire Now' : 'Register Now'} <ArrowRight size={17} />
           </a>
           <button className="menu" aria-label="Navigation" aria-expanded={open} onClick={() => toggle(!open)}>
             {open ? <X /> : <Menu />}
@@ -336,7 +336,7 @@ export default function WingsPage({ Logo, phone, map, address, open, toggle, enq
             </div>
           </div>
         </section>
-        <Events />
+        {!frontendOnly && <Events />}
         <section className="rhythm wrap">
           <span className="wKicker">A Day at Glittering</span>
           <h2>Little Moments, Happy Days</h2>
