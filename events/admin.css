@@ -45,7 +45,7 @@
   flex-wrap: wrap;
   margin-bottom: 18px;
 }
-.dash button,
+.dash button:not(:where(.rdp-root button)),
 .dash a {
   display: inline-flex;
   gap: 8px;
@@ -115,18 +115,18 @@
   overflow: auto;
   padding: 12px;
 }
-.dash table {
+.dash .sheet table {
   border-collapse: collapse;
   width: 100%;
   text-align: left;
   font-size: 14px;
 }
-.dash th,
-.dash td {
+.dash .sheet th,
+.dash .sheet td {
   padding: 12px;
   border-bottom: 1px solid #eee;
 }
-.dash td {
+.dash .sheet td {
   min-width: 97px;
 }
 .dash input,
@@ -155,7 +155,7 @@
 }
 .dash dialog {
   padding: 0;
-  width: min(95%, 540px);
+  width: min(96%, 540px);
   border: none;
   border-radius: 20px;
   color: inherit;
@@ -220,3 +220,56 @@
     width: 15px;
   }
 }
+
+@media (max-width: 540px) {
+  .dash article img { width: min(100%, 240px); max-height: 240px; margin: auto; }
+  .dash article .ops > *, .dash .rail button { min-height: 44px; }
+  .dash form { padding: 16px; }
+  .dash input, .dash select, .dash textarea { font-size: 16px; max-width: 100%; }
+}
+
+.dash dialog:has(.datePanel) { width: min(96%, 696px); }
+.dash #contest-dates {
+  background: white;
+  border: 1px solid #cbd7e3;
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+}
+.dash .datePanel {
+  margin: 6px auto 12px;
+  padding: 10px 4px;
+  border: 1px solid #d9e2eb;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px #1729430d;
+}
+.dash .datePanel .rdp-root {
+  --rdp-accent-color: #172943;
+  --rdp-accent-background-color: #dbf4ef;
+  --rdp-day-width: min(11vw, 41px);
+  --rdp-day-height: var(--rdp-day-width);
+  --rdp-day_button-height: calc(var(--rdp-day-width) - 2px);
+  --rdp-day_button-width: var(--rdp-day_button-height);
+  --rdp-day_button-border-radius: 10px;
+  --rdp-months-gap: 16px;
+  --rdp-today-color: #00796e;
+  font-size: 15px;
+}
+.dash .datePanel .rdp-months { margin: auto; }
+.dash .datePanel .rdp-month_caption { justify-content: center; font-size: 16px; }
+.dash .datePanel .rdp-day_button:hover { outline: 1px solid #00796e; }
+.dash .datePanel .ops { justify-content: space-between; margin: 0 8px; }
+.dash .datePanel p { margin: 10px 8px; }
+.dash .datePanel .rdp-nav {
+  display: flex;
+  position: absolute;
+  inset: 0 0 auto;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  pointer-events: none;
+}
+.dash .datePanel .rdp-nav button { pointer-events: auto; }
+.dash .datePanel .rdp-range_middle { font-weight: 500; }

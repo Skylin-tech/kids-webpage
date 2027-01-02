@@ -1,5 +1,4 @@
 .theme15{--ink:#321355;--hot:#6926b1;--bg:#fffcf6;--base:#efe6ff;--gold:#ffdc3b;--head:'Baloo 2 Variable'}
-.site .v15{background:#6926b1 url(/flight.png) center/contain no-repeat}
 .theme15 .wrap{width:min(88%,1280px)}
 .theme15 header{background:#fffcf6}
 .theme15 .bar{height:88px}
@@ -54,7 +53,6 @@
 .wSky.moved :is(.wText,.wVisual){animation:none}
 .wSky:not(.wInner) .wText{view-transition-name:hero-words}
 .wSky:not(.wInner) .wVisual{view-transition-name:hero-picture}
-.site>aside{view-transition-name:designs}
 ::view-transition{pointer-events:none}
 ::view-transition-group(*),::view-transition-old(root),::view-transition-new(root){animation:none}
 ::view-transition-old(hero-words),::view-transition-old(hero-picture){animation:slideOut .24s ease-in both}

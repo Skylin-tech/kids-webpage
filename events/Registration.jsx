@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ArrowRight, CalendarDays, MapPin, Pencil, Paintbrush, Star } from 'lucide-react'
-import { request, requestKey, number, dateTime, qrToken } from './api'
+import { ArrowLeft, ArrowRight, CalendarDays, MapPin, Pencil, Paintbrush, Star, Users } from 'lucide-react'
+import { request, requestKey, number, dateTime, contestSchedule, qrToken } from './api'
 import QR from 'qrcode'
 
 function Pass({ kid }) {
@@ -213,7 +213,8 @@ function RegistrationQR({ event }) {
             alt={'Registration QR code for ' + event.title}
             onError={() => setFailed(true)}
           />
-          <p>Scan with your phone’s camera to open the parent or teacher registration form.</p>
+          <p>Scan with another phone or register on this device.</p>
+          <a href={event.registrationPath}>Register now</a>
         </>
       )}
     </div>
@@ -222,6 +223,16 @@ function RegistrationQR({ event }) {
 export default function Events() {
   const [items, set] = useState([]),
     [msg, notify] = useState('Loading events…')
+  const [selected, select] = useState(null)
+  const touch = useRef(null)
+  const index = Math.max(
+    0,
+    items.findIndex((item) => item.id === selected),
+  )
+  const event = items[index]
+  function move(step) {
+    if (items.length > 1) select(items[(index + step + items.length) % items.length].id)
+  }
   const invitation = useRef(null)
   const loading = useRef(false)
   async function load(initial = false) {
@@ -233,6 +244,7 @@ export default function Events() {
       const data = await request('events')
       const list = invited ? data.filter((e) => e.id === invited.id) : data
       set(list)
+      select((current) => (list.some((item) => item.id === current) ? current : list[0]?.id))
       notify(list.length ? '' : 'Check back soon for new events.')
       if (initial) {
         if (location.hash === '#register')
@@ -271,23 +283,64 @@ export default function Events() {
             {msg} {qrToken && <a href="/#events">View all events</a>}
           </p>
         )}
-        {items.map((event, index) => (
-          <div key={event.id} id={index === 0 ? 'register' : 'event-' + event.id} className="eventPair">
+        {items.length > 1 && (
+          <div className="contestControls" role="group" aria-label="Browse competitions">
+            <button onClick={() => move(-1)}>
+              <ArrowLeft size={18} /> Previous
+            </button>
+            <span aria-live="polite" aria-atomic="true">
+              {index + 1} of {items.length}
+              <span className="contestAnnouncement"> {event.title}</span>
+            </span>
+            <button onClick={() => move(1)}>
+              Next <ArrowRight size={18} />
+            </button>
+          </div>
+        )}
+        {event && (
+          <div
+            key={event.id}
+            id="register"
+            className="eventPair"
+            onTouchStart={(e) => {
+              touch.current = e.touches.length === 1 ? e.touches[0] : null
+            }}
+            onTouchCancel={() => {
+              touch.current = null
+            }}
+            onTouchEnd={(e) => {
+              const start = touch.current
+              touch.current = null
+              if (!start || items.length < 2) return
+              const end = e.changedTouches[0]
+              const dx = end.clientX - start.clientX
+              if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(end.clientY - start.clientY) * 2)
+                move(dx < 0 ? 1 : -1)
+            }}
+          >
             <article>
               {event.poster ? (
                 <img className="eventArt" src={event.poster} alt={event.title} />
-              ) : event.title === 'Drawing Competition' && (
-                <div className="artists">
-                  <div className="wPicture" />
-                  <Pencil />
-                  <Paintbrush />
-                </div>
+              ) : (
+                event.title === 'Drawing Competition' && (
+                  <div className="artists">
+                    <div className="wPicture" />
+                    <Pencil />
+                    <Paintbrush />
+                  </div>
+                )
               )}
               <h3>{event.title}</h3>
-              <p>{event.description}</p>
+              {event.description && <p>{event.description}</p>}
               <div>
                 <CalendarDays />
-                {dateTime(event.starts)}
+                {contestSchedule(event)}
+              </div>
+              <div className="contestCount">
+                <Users />
+                {event.capacity
+                  ? event.registered + ' of ' + event.capacity + ' places filled'
+                  : event.registered + (event.registered === 1 ? ' participant' : ' participants')}
               </div>
               <div>
                 <MapPin />
@@ -306,7 +359,7 @@ export default function Events() {
               <RegistrationQR key={event.id} event={event} />
             )}
           </div>
-        ))}
+        )}
       </div>
     </section>
   )

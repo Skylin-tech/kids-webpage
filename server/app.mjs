@@ -1,7 +1,7 @@
 import express from 'express'
 import { rateLimit } from 'express-rate-limit'
-import { randomBytes, scrypt, timingSafeEqual, createHash } from 'node:crypto'
-import { promisify } from 'node:util'
+import { randomBytes } from 'node:crypto'
+import { installAuth } from './auth.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { z } from 'zod'
@@ -10,22 +10,14 @@ import QR from 'qrcode'
 import { query, transaction, storage } from './db.mjs'
 
 const hex = () => randomBytes(24).toString('hex')
-const digest = (s) => createHash('sha256').update(s).digest('hex')
 const port = Number(process.env.PORT || 5173),
   dev = process.argv.includes('--dev')
 const preview = dev && !process.env.PUBLIC_BASE_URL && process.env.QR_PREVIEW_IP
 if (preview && !/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(preview))
   throw Error('QR_PREVIEW_IP must be a private network address')
 const base = new URL(process.env.PUBLIC_BASE_URL || 'http://' + (preview || '127.0.0.1') + ':' + port).origin
-if (process.env.NODE_ENV === 'production' && (!base.startsWith('https:') || !process.env.ADMIN_PASSWORD))
-  throw Error('Configure HTTPS PUBLIC_BASE_URL and ADMIN_PASSWORD')
-const credential = path.join(storage, 'admin.txt')
-if (!process.env.ADMIN_PASSWORD && !fs.existsSync(credential))
-  fs.writeFileSync(credential, randomBytes(18).toString('base64url'), { mode: 0o600, flag: 'wx' })
-const salt = randomBytes(16)
-const derive = (p) => promisify(scrypt)(p, salt, 64)
-const auth = await derive(process.env.ADMIN_PASSWORD || fs.readFileSync(credential, 'utf8').trim())
-await query('delete from sessions where expires<now()')
+if (process.env.NODE_ENV === 'production' && !base.startsWith('https:'))
+  throw Error('Configure HTTPS PUBLIC_BASE_URL')
 const posters = path.join(storage, 'posters')
 fs.mkdirSync(posters, { recursive: true })
 const app = express(),
@@ -71,6 +63,7 @@ const config = z.object({
   description: z.string().max(4000),
   venue: field,
   starts: date,
+  end_date: z.iso.date().nullable().optional(),
   deadline: date,
   capacity: z.number().int().positive().max(1000000).nullable(),
   published: z.boolean(),
@@ -96,7 +89,7 @@ const events = async (priv = false) =>
     const closed = status(e)
     if (priv) return { ...e, closed, url: base + '/r/' + e.token }
     const { token, scans, converted, submissions, present, ...info } = e
-    return { ...info, closed }
+    return { ...info, closed, registrationPath: e.qr && !closed ? '/r/' + token : null }
   })
 api.get('/events', async (req, res) => res.json(await events()))
 const enquiry = z.object({
@@ -186,32 +179,7 @@ api.post('/register/:event', limit(40), async (req, res) => {
   const [ev] = await query('select passes from events where id=$1', [id(req.params.event)])
   res.json(result.map(({ id, name, pass }) => ({ id, name, pass: ev.passes ? pass : undefined })))
 })
-const session = (req) => digest(req.headers.cookie?.match(/(?:^|; *)wings=([a-f0-9]{48})/)?.[1] || '')
-api.post('/login', limit(10), async (req, res) => {
-  const p = z.string().min(1).max(256).parse(req.body.password)
-  if (!timingSafeEqual(await derive(p), auth)) fail('Incorrect password', 401)
-  const token = hex()
-  await query("insert into sessions values($1,now()+interval '8 hours')", [digest(token)])
-  res
-    .cookie('wings', token, {
-      httpOnly: true,
-      secure: base.startsWith('https:'),
-      sameSite: 'strict',
-      maxAge: 28800000,
-      path: '/api',
-    })
-    .json(true)
-})
-api.use('/admin', admin)
-admin.use(async (req, res, next) => {
-  if (!(await query('select 1 from sessions where digest=$1 and expires>now()', [session(req)])).length)
-    fail('Sign in to continue', 401)
-  next()
-})
-admin.post('/logout', async (req, res) => {
-  await query('delete from sessions where digest=$1', [session(req)])
-  res.clearCookie('wings', { path: '/api' }).json(true)
-})
+await installAuth({ api, admin, limit, fail, secure: base.startsWith('https:') })
 admin.get('/data', async (req, res) =>
   res.json({
     events: await events(true),
@@ -246,8 +214,30 @@ admin.post(
     res.json('/posters/' + name)
   },
 )
+admin.post('/events/:id/status', async (req, res) => {
+  const { field, value } = z.object({
+    field: z.enum(['published', 'enabled']),
+    value: z.boolean(),
+  }).parse(req.body)
+  const sql = field === 'published'
+    ? 'update events set published=$1 where id=$2 returning id'
+    : 'update events set enabled=$1 where id=$2 returning id'
+  const [updated] = await query(sql, [value, id(req.params.id)])
+  if (!updated) fail('Contest unavailable', 404)
+  res.json(field === 'published'
+    ? (value ? 'Event published' : 'Event hidden from the website')
+    : (value ? 'Registration enabled. Dates and capacity still apply.' : 'Registration stopped'))
+})
+admin.post('/events/:id/qr', async (req, res) => {
+  const { qr } = z.object({ qr: z.boolean() }).parse(req.body)
+  const [updated] = await query('update events set qr=$1 where id=$2 returning id,qr', [qr, id(req.params.id)])
+  if (!updated) fail('Contest unavailable', 404)
+  res.json(updated)
+})
 admin.post('/events', async (req, res) => {
   const e = config.parse(req.body)
+  if (e.end_date && (!e.starts || Date.parse(e.end_date + 'T23:59:59.999+05:30') < Date.parse(e.starts)))
+    fail('Choose a contest end date on or after the start date.')
   if (e.starts && e.deadline && new Date(e.deadline) > new Date(e.starts))
     fail('Registration must close by the event start.')
   const cols = Object.keys(e),

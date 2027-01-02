@@ -4,6 +4,7 @@ CREATE TABLE IF NOT EXISTS events(
  published boolean DEFAULT false, enabled boolean DEFAULT false,qr boolean DEFAULT false,
  token text UNIQUE NOT NULL,passes boolean DEFAULT false,poster text DEFAULT '',scans integer NOT NULL DEFAULT 0
 );
+ALTER TABLE events ADD COLUMN IF NOT EXISTS end_date text;
 CREATE TABLE IF NOT EXISTS submissions(
  id uuid PRIMARY KEY,event integer NOT NULL REFERENCES events, teacher boolean NOT NULL,
  source text NOT NULL,consented timestamptz NOT NULL DEFAULT now()
@@ -16,7 +17,16 @@ CREATE TABLE IF NOT EXISTS participants(
 );
 CREATE INDEX IF NOT EXISTS participant_submission ON participants(submission);
 CREATE INDEX IF NOT EXISTS submissions_event ON submissions(event);
-CREATE TABLE IF NOT EXISTS sessions(digest text PRIMARY KEY,expires timestamptz NOT NULL);
+CREATE TABLE IF NOT EXISTS staff_account(
+ id integer PRIMARY KEY CHECK(id=1),
+ email_cipher bytea NOT NULL, salt bytea NOT NULL, password_hash bytea NOT NULL
+);
+CREATE TABLE IF NOT EXISTS staff_sessions(
+ refresh_digest text PRIMARY KEY, access_digest text UNIQUE NOT NULL,
+ staff_id integer NOT NULL REFERENCES staff_account ON DELETE CASCADE,
+ access_until timestamptz NOT NULL, refresh_until timestamptz NOT NULL,
+ absolute_until timestamptz NOT NULL
+);
 CREATE TABLE IF NOT EXISTS enquiries (
  id uuid PRIMARY KEY,
  parent text NOT NULL,

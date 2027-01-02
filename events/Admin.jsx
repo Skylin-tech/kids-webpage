@@ -1,6 +1,7 @@
+import ContestDates from './ContestDates'
 import React, { useEffect, useRef, useState } from 'react'
 import { LayoutDashboard, CalendarDays, Users, QrCode, ScanLine, LogOut, Plus, Download } from 'lucide-react'
-import { request, number, dateTime } from './api'
+import { request, number, dateTime, contestSchedule } from './api'
 import './admin.css'
 const menu = [
   ['Dashboard', LayoutDashboard],
@@ -23,7 +24,7 @@ const empty = {
   poster: '',
 }
 const flags = {
-  published: 'Publish event',
+  published: 'Publish on website',
   enabled: 'Accept registrations',
   qr: 'Enable registration QR',
   passes: 'Enable attendance passes',
@@ -52,6 +53,7 @@ function Editor({ record, close, save }) {
       const data = Object.fromEntries(new FormData(e.currentTarget))
       if (!person) {
         data.id = record.id
+        data.end_date ||= null
         data.capacity = Number(data.capacity) || null
         for (const key of ['starts', 'deadline'])
           data[key] = data[key] ? new Date(data[key] + ':00+05:30').toISOString() : null
@@ -68,7 +70,7 @@ function Editor({ record, close, save }) {
   return (
     <dialog ref={dialog} onCancel={close}>
       <form onSubmit={submit}>
-        <h2>{person ? 'Edit registration' : record.id ? 'Edit event' : 'Create event'}</h2>
+        <h2>{person ? 'Edit registration' : record.id ? 'Edit event' : 'Create contest'}</h2>
         {person ? (
           Object.entries(personFields).map(([key, label]) => (
             <label key={key}>
@@ -79,21 +81,18 @@ function Editor({ record, close, save }) {
         ) : (
           <>
             <label>
-              Event name
+              Contest name
               <input required name="title" defaultValue={record.title} />
             </label>
             <label>
               Description
-              <textarea name="description" defaultValue={record.description} />
+              <textarea maxLength={4000} name="description" defaultValue={record.description} />
             </label>
             <label>
               Venue
               <input required name="venue" defaultValue={record.venue} />
             </label>
-            <label>
-              Event date and time (IST)
-              <input type="datetime-local" name="starts" defaultValue={localTime(record.starts)} />
-            </label>
+            <ContestDates start={localTime(record.starts)} end={record.end_date} />
             <label>
               Registration deadline (IST)
               <input type="datetime-local" name="deadline" defaultValue={localTime(record.deadline)} />
@@ -132,6 +131,18 @@ function Editor({ record, close, save }) {
       </form>
     </dialog>
   )
+}
+async function shareContest(event, say) {
+  try {
+    const response = await fetch('/api/admin/qr/' + event.id)
+    if (!response.ok) throw Error('Cannot load QR. Refresh and sign in again.')
+    const file = new File([await response.blob()], 'contest-' + event.id + '.png', { type: 'image/png' })
+    const payload = { title: event.title, text: event.title + ' — Register here', url: event.url }
+    if (navigator.canShare?.({ files: [file] })) payload.files = [file]
+    await navigator.share(payload)
+  } catch (error) {
+    if (error.name !== 'AbortError') say('Sharing unavailable. Download the PNG or copy the link.')
+  }
 }
 function Camera({ scan }) {
   const video = useRef(),
@@ -251,7 +262,10 @@ export default function Admin() {
   }
   async function save(url, body) {
     const result = await request('admin/' + url, body)
-    say(typeof result === 'string' ? result : 'Changes saved')
+    if (url === 'events' && !body.id) {
+      navigate(3)
+      say(body.published ? 'Contest published' : 'Draft saved. Edit the contest to publish it.')
+    } else say(typeof result === 'string' ? result : 'Changes saved')
     await load()
   }
   if (!logged)
@@ -261,7 +275,7 @@ export default function Admin() {
           onSubmit={async (e) => {
             e.preventDefault()
             try {
-              await request('login', { password: e.currentTarget.password.value })
+              await request('login', Object.fromEntries(new FormData(e.currentTarget)))
               say('')
               await load()
             } catch (e) {
@@ -272,6 +286,10 @@ export default function Admin() {
           <img width="68" src="/peacock.svg" alt="" />
           <h1>Glittering Play School</h1>
           <p>Staff sign in</p>
+          <label>
+            Admin email
+            <input type="email" name="email" required autoComplete="username" />
+          </label>
           <label>
             Admin password
             <input type="password" name="password" required autoComplete="current-password" />
@@ -322,10 +340,10 @@ export default function Admin() {
       <main>
         <div className="ops">
           <h1>{menu[page][0]}</h1>
-          {page < 2 && (
-            <button className="primary" onClick={() => edit(empty)}>
+          {(page < 2 || page === 3) && (
+            <button className="primary" onClick={() => edit({ ...empty, published: page === 3 })}>
               <Plus size={18} />
-              Create event
+              Create contest
             </button>
           )}
         </div>
@@ -365,11 +383,16 @@ export default function Admin() {
                 <div>
                   <h2>{e.title}</h2>
                   <p>
-                    {dateTime(e.starts)} · {e.venue}
+                    {contestSchedule(e)} · {e.venue}
                   </p>
                   <b>
-                    {!e.published ? 'Draft' : e.closed || 'Registration open'} · QR{' '}
-                    {e.qr ? 'enabled' : 'disabled'}
+                    {e.published ? 'Published' : 'Hidden'} ·{' '}
+                    {!e.enabled
+                      ? 'Registration stopped'
+                      : !e.published
+                        ? 'Registration enabled'
+                        : e.closed || 'Registration open'}{' '}
+                    · QR {e.qr ? 'enabled' : 'disabled'}
                   </b>
                   <p>
                     {e.registered}
@@ -379,26 +402,49 @@ export default function Admin() {
                   <div className="ops">
                     {page === 3 ? (
                       <>
+                        {e.qr && !e.closed && navigator.share && (
+                          <button className="primary" onClick={() => shareContest(e, say)}>
+                            Share QR
+                          </button>
+                        )}
+                        <button onClick={() => edit(e)}>Edit contest</button>
                         <a href={'/api/admin/qr/' + e.id} download={'event-' + e.id + '.png'}>
-                          <Download size={16} /> PNG
+                          <Download size={16} /> Download QR
                         </a>
                         <button
                           onClick={() =>
-                            navigator.clipboard
-                              .writeText(e.url)
+                            (navigator.clipboard?.writeText(e.url) ?? Promise.reject())
                               .then(() => say('Copied registration link'))
                               .catch(() => say(e.url))
                           }
                         >
                           Copy link
                         </button>
-                        <button onClick={() => save('events', { ...e, qr: !e.qr }).catch(report)}>
+                        <button onClick={() => save('events/' + e.id + '/qr', { qr: !e.qr }).catch(report)}>
                           {e.qr ? 'Disable' : 'Enable'} QR
                         </button>
                       </>
                     ) : (
                       <button onClick={() => edit(e)}>Edit event</button>
                     )}
+                    <button
+                      onClick={() =>
+                        save('events/' + e.id + '/status', { field: 'published', value: !e.published }).catch(
+                          report,
+                        )
+                      }
+                    >
+                      {e.published ? 'Hide event' : 'Show event'}
+                    </button>
+                    <button
+                      onClick={() =>
+                        save('events/' + e.id + '/status', { field: 'enabled', value: !e.enabled }).catch(
+                          report,
+                        )
+                      }
+                    >
+                      {e.enabled ? 'Stop registration' : 'Resume registration'}
+                    </button>
                     <button onClick={() => navigate(2, e.id)}>Registrations</button>
                     <button onClick={() => navigate(4, e.id)}>Attendance</button>
                   </div>
